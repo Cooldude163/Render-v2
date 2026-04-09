@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		55205F1F2F8643D4002BB1D7 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 55205F1E2F8643D4002BB1D7 /* Cocoa.framework */; };
+		55205F212F8643DB002BB1D7 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 55205F202F8643DB002BB1D7 /* IOKit.framework */; };
+		55205F232F8643E2002BB1D7 /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 55205F222F8643E2002BB1D7 /* CoreVideo.framework */; };
+		55205F272F864882002BB1D7 /* glad.c in Sources */ = {isa = PBXBuildFile; fileRef = 55205F262F864882002BB1D7 /* glad.c */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXCopyFilesBuildPhase section */
 		55205F0F2F864270002BB1D7 /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -20,6 +27,11 @@
 
 /* Begin PBXFileReference section */
 		55205F112F864270002BB1D7 /* Render-v2 */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "Render-v2"; sourceTree = BUILT_PRODUCTS_DIR; };
+		55205F1C2F8643C3002BB1D7 /* libglfw3.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libglfw3.a; path = "../glfw-3.4/build/src/Debug/libglfw3.a"; sourceTree = "<group>"; };
+		55205F1E2F8643D4002BB1D7 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		55205F202F8643DB002BB1D7 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		55205F222F8643E2002BB1D7 /* CoreVideo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreVideo.framework; path = System/Library/Frameworks/CoreVideo.framework; sourceTree = SDKROOT; };
+		55205F262F864882002BB1D7 /* glad.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = glad.c; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -35,6 +47,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				55205F232F8643E2002BB1D7 /* CoreVideo.framework in Frameworks */,
+				55205F212F8643DB002BB1D7 /* IOKit.framework in Frameworks */,
+				55205F1F2F8643D4002BB1D7 /* Cocoa.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -44,7 +59,9 @@
 		55205F082F864270002BB1D7 = {
 			isa = PBXGroup;
 			children = (
+				55205F262F864882002BB1D7 /* glad.c */,
 				55205F132F864270002BB1D7 /* Render-v2 */,
+				55205F1B2F8643C3002BB1D7 /* Frameworks */,
 				55205F122F864270002BB1D7 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -55,6 +72,17 @@
 				55205F112F864270002BB1D7 /* Render-v2 */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		55205F1B2F8643C3002BB1D7 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				55205F222F8643E2002BB1D7 /* CoreVideo.framework */,
+				55205F202F8643DB002BB1D7 /* IOKit.framework */,
+				55205F1E2F8643D4002BB1D7 /* Cocoa.framework */,
+				55205F1C2F8643C3002BB1D7 /* libglfw3.a */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -120,6 +148,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				55205F272F864882002BB1D7 /* glad.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -245,6 +274,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				HEADER_SEARCH_PATHS = (
+					"/Users/oscar/GitHub/glfw-3.4/include",
+					/Users/oscar/Downloads/glad/include,
+					"/Users/oscar/Github/Render-v2/include",
+				);
+				OTHER_LDFLAGS = (
+					"-L/Users/oscar/GitHub/glfw-3.4/build/src/Debug",
+					"-lglfw3",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -253,6 +291,16 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				ENABLE_APP_SANDBOX = NO;
+				HEADER_SEARCH_PATHS = (
+					"/Users/oscar/GitHub/glfw-3.4/include",
+					/Users/oscar/Downloads/glad/include,
+					"/Users/oscar/Github/Render-v2/include",
+				);
+				OTHER_LDFLAGS = (
+					"-L/Users/oscar/GitHub/glfw-3.4/build/src/Debug",
+					"-lglfw3",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
